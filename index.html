@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1411">
+  <meta name="description" content="六爻铜钱起卦：择事、掷钱六次、成卦，查看六十四卦卦辞与动爻解析。">
+  <title>观象 · 六爻铜钱起卦</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <div class="page-grain" aria-hidden="true"></div>
+  <div class="ambient-light" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand" aria-label="观象六爻">
+      <span class="brand-seal">爻</span>
+      <span class="brand-word">观象</span>
+      <span class="brand-sub">六爻 · 铜钱课</span>
+    </div>
+    <div class="header-line" aria-hidden="true"></div>
+    <button class="text-button" id="howBtn" type="button">
+      <span>起卦之法</span>
+      <span class="button-dot" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main id="app">
+    <!-- 择事 -->
+    <section class="view setup-view" id="setupView" aria-labelledby="setupTitle">
+      <div class="setup-grid">
+        <section class="hero">
+          <p class="eyebrow"><span class="eyebrow-line"></span>周易 · 六爻起卦</p>
+          <h1 class="hero-title" id="setupTitle">
+            心有所问
+            <strong>六掷成卦</strong>
+          </h1>
+          <p class="hero-copy">
+            三枚铜钱，六次落定。阴阳动静之间，得一卦象。
+            六十四卦，各有其时；不求宿命，只观此刻的方向。
+          </p>
+
+          <div class="coin-orbit" aria-hidden="true">
+            <span class="orbit-ring orbit-ring-one"></span>
+            <span class="orbit-ring orbit-ring-two"></span>
+            <span class="orbit-ring orbit-ring-three"></span>
+            <div class="trigram trigram-1">☰</div>
+            <div class="trigram trigram-2">☱</div>
+            <div class="trigram trigram-3">☲</div>
+            <div class="trigram trigram-4">☳</div>
+            <div class="trigram trigram-5">☴</div>
+            <div class="trigram trigram-6">☵</div>
+            <div class="trigram trigram-7">☶</div>
+            <div class="trigram trigram-8">☷</div>
+            <div class="yin-yang yin-yang-left"><span>字</span><small>阴</small></div>
+            <div class="yin-yang yin-yang-right"><span>背</span><small>阳</small></div>
+            <div class="hero-coin">
+              <span class="coin-char coin-char-top">元</span>
+              <span class="coin-char coin-char-right">亨</span>
+              <span class="coin-char coin-char-bottom">利</span>
+              <span class="coin-char coin-char-left">贞</span>
+              <span class="coin-hole"></span>
+            </div>
+          </div>
+
+          <ol class="ritual-steps" aria-label="起卦步骤">
+            <li>
+              <span class="step-number">一</span>
+              <div><strong>择事</strong><p>一事一占，心念专一</p></div>
+            </li>
+            <li>
+              <span class="step-number">二</span>
+              <div><strong>掷钱</strong><p>三枚为掷，六掷成爻</p></div>
+            </li>
+            <li>
+              <span class="step-number">三</span>
+              <div><strong>观象</strong><p>本卦变卦，动爻取断</p></div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="setup-card" aria-labelledby="questionHeading">
+          <div class="card-corner card-corner-tl" aria-hidden="true"></div>
+          <div class="card-corner card-corner-br" aria-hidden="true"></div>
+          <header class="setup-card-head">
+            <p class="kicker">第一步 · 择事</p>
+            <h2 id="questionHeading">所问何事？</h2>
+            <p>先选定所测之事，再静心默念你的问题。</p>
+          </header>
+
+          <form id="setupForm" novalidate>
+            <fieldset class="category-fieldset">
+              <legend class="sr-only">选择所测之事</legend>
+              <div class="category-grid" id="categoryGrid"></div>
+            </fieldset>
+
+            <div class="field">
+              <label for="question">写下你的问题 <span>选填</span></label>
+              <textarea
+                id="question"
+                name="question"
+                rows="3"
+                maxlength="80"
+                placeholder="选好类别后，再写下心中所问。"
+              ></textarea>
+              <div class="field-meta">
+                <span>一事一占，越具体越好</span>
+                <span id="charCount">0 / 80</span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="startBtn" type="submit" disabled>
+              <span>静心起卦</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <p class="privacy-note">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              全部推演在本地完成，不会上传你的问题
+            </p>
+          </form>
+        </section>
+      </div>
+
+      <p class="setup-footnote">
+        <span class="footnote-mark">易</span>
+        易者，变也。卦象映照的是当下的势，而非不可更改的命。
+      </p>
+    </section>
+
+    <!-- 掷钱 -->
+    <section class="view casting-view" id="castView" aria-labelledby="castingTitle" hidden>
+      <div class="casting-shell">
+        <section class="cast-main">
+          <header class="cast-head">
+            <p class="kicker">起卦中 · <span id="castStepText">第 1 爻 · 初爻</span></p>
+            <h1 id="castingTitle">三枚铜钱，落定一爻</h1>
+            <p class="cast-question" id="castQuestion"></p>
+            <div class="cast-progress-strip" aria-hidden="true">
+              <span class="cast-mini-label">卦象</span>
+              <div class="cast-mini-hex" id="castMiniHex"></div>
+              <span class="cast-mini-count" id="castMiniCount">0 / 6</span>
+            </div>
+          </header>
+
+          <div class="coin-stage">
+            <div class="stage-halo" aria-hidden="true"></div>
+            <div class="coins" id="coins" aria-label="三枚铜钱，尚未投掷"></div>
+            <div class="cast-readout" id="castReadout" aria-live="polite">
+              <span class="readout-idle">净手，凝神，默念所问。</span>
+            </div>
+            <button class="btn btn-primary btn-toss" id="tossBtn" type="button">
+              <span>掷下三枚铜钱</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </button>
+            <p class="coin-rule">背为阳 · 字为阴　｜　三背老阳 · 三字老阴</p>
+          </div>
+        </section>
+
+        <aside class="build-panel" aria-labelledby="buildHeading">
+          <div class="build-head">
+            <div>
+              <p class="kicker">卦象渐成</p>
+              <h2 id="buildHeading">自下而上</h2>
+            </div>
+            <span class="progress-count" id="progressCount">0 / 6</span>
+          </div>
+          <div class="live-hex" id="liveHex" aria-label="当前卦象，尚无爻"></div>
+          <div class="build-divider" aria-hidden="true"></div>
+          <div class="build-context">
+            <span class="context-label">所问</span>
+            <p class="build-category" id="buildCategory"></p>
+            <p class="build-question" id="buildQuestion"></p>
+          </div>
+          <button class="link-button" id="restartBtn" type="button">重新起卦</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 卦解 -->
+    <section class="view result-view" id="resultView" aria-labelledby="resultName" hidden>
+      <div class="result-shell">
+        <header class="result-hero">
+          <div class="result-topline">
+            <div class="result-tags">
+              <span class="category-chip" id="resultCategory"></span>
+              <time id="resultTime"></time>
+            </div>
+            <span class="result-id">卦成 · 第 <span id="resultOrder"></span> 卦</span>
+          </div>
+
+          <div class="result-hero-grid">
+            <div class="result-title-block">
+              <p class="kicker">周易 · 六爻卦解</p>
+              <h1 id="resultName" tabindex="-1"></h1>
+              <div class="result-fortune" id="resultFortune"></div>
+              <div class="result-question-box">
+                <span>所问</span>
+                <p id="resultQuestion"></p>
+              </div>
+              <p class="result-summary" id="resultSummary"></p>
+            </div>
+            <div class="hex-pair" id="hexPair" aria-label="本卦与变卦"></div>
+          </div>
+        </header>
+
+        <div class="result-body">
+          <div class="result-two-col">
+            <article class="paper-card judgement-card">
+              <div class="paper-seal" aria-hidden="true">断</div>
+              <header class="section-head compact">
+                <div>
+                  <p class="kicker">卦辞 · 原文</p>
+                  <h2>观其辞</h2>
+                </div>
+              </header>
+              <blockquote class="classical-text" id="judgementText"></blockquote>
+              <p class="image-text"><span>象曰</span><span id="imageText"></span></p>
+              <div class="paper-divider" aria-hidden="true"></div>
+              <div class="plain-reading">
+                <h3>卦意</h3>
+                <p class="lead-copy" id="omenText"></p>
+                <p class="body-copy" id="summaryText"></p>
+              </div>
+              <div class="general-advice">
+                <span>本卦建议</span>
+                <p id="generalAdvice"></p>
+              </div>
+            </article>
+
+            <aside class="reading-card">
+              <div class="reading-watermark" id="readingWatermark" aria-hidden="true"></div>
+              <p class="kicker">应你所问 · <span id="readingCategory"></span></p>
+              <h2 id="readingFortune"></h2>
+              <p class="reading-omen" id="readingOmen"></p>
+              <div class="action-advice">
+                <span class="action-label">行止</span>
+                <p id="readingAdvice"></p>
+              </div>
+              <p class="reading-foot">卦为镜，不为命。请结合现实处境，取其可行动之处。</p>
+            </aside>
+          </div>
+
+          <section class="moving-section" id="movingSection" aria-label="动爻解析"></section>
+
+          <section class="changed-section" id="changedSection" aria-label="变卦解析"></section>
+
+          <div class="closing-note">
+            <span class="closing-seal" aria-hidden="true">易</span>
+            <p>卦象给出的是此刻的趋势，不是不可更改的结局。<br>把该做的事做好，把能等的时间留足，答案会在行动中逐渐清晰。</p>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn-secondary" id="copyBtn" type="button">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                <rect x="8" y="8" width="11" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v10A1.5 1.5 0 0 0 5.5 17H8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              复制卦解
+            </button>
+            <button class="btn btn-primary btn-inline" id="againBtn" type="button">
+              <span>再起一卦</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                <path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <p class="disclaimer">本页为传统文化体验，解析仅供自省与娱乐，不构成医疗、法律、投资或人生决策依据。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>观象 · 六爻</span>
+    <span class="footer-dot" aria-hidden="true"></span>
+    <span>以易观心，不以外求</span>
+  </footer>
+
+  <!-- 起卦说明 -->
+  <dialog class="ritual-dialog" id="howDialog" aria-labelledby="howTitle">
+    <div class="dialog-paper">
+      <button class="dialog-close" id="howCloseBtn" type="button" aria-label="关闭起卦说明">×</button>
+      <p class="kicker">起卦之法</p>
+      <h2 id="howTitle">三枚铜钱，六次成卦</h2>
+      <div class="how-grid">
+        <section>
+          <span class="how-number">01</span>
+          <h3>择事与静心</h3>
+          <p>一次只问一件事。选定类别，写下问题，然后静坐片刻，把注意力收回到所问之事上。</p>
+        </section>
+        <section>
+          <span class="how-number">02</span>
+          <h3>六次掷钱</h3>
+          <p>三枚铜钱同掷，记下字背。第一次为初爻，第二次为二爻，依次向上，直到第六爻。卦象自下而上生成。</p>
+        </section>
+        <section>
+          <span class="how-number">03</span>
+          <h3>动静与变卦</h3>
+          <p>背为阳，字为阴。三背为老阳，三字为老阴，二者为动爻；一背两字为少阳，两背一字为少阴，为静爻。</p>
+        </section>
+        <section>
+          <span class="how-number">04</span>
+          <h3>如何取断</h3>
+          <p>无动爻时以本卦卦辞为主；一爻动取动爻爻辞；多爻动则按传统规则兼看本卦、变卦与静爻。页面会自动给出取断提示。</p>
+        </section>
+      </div>
+      <div class="how-footer">
+        <p>《周易》六十四卦，三百八十四爻。所谓占卜，是借一套古老的象征系统，整理当下、审视选择。</p>
+        <button class="btn btn-ink" id="howGotItBtn" type="button">知道了</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 重起确认 -->
+  <dialog class="confirm-dialog" id="resetDialog" aria-labelledby="resetTitle">
+    <form method="dialog">
+      <p class="kicker">重新起卦</p>
+      <h2 id="resetTitle">要放下这一卦吗？</h2>
+      <p>当前已经摇出的爻将全部清空，重新从择事开始。</p>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary" value="cancel" type="submit">继续这一卦</button>
+        <button class="btn btn-danger" value="confirm" type="submit">重新起卦</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
